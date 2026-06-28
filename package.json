@@ -1,0 +1,43 @@
+{
+  "name": "ai-sprint-planner",
+  "version": "2.0.0",
+  "description": "AI Sprint Planner for Solo Builders",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder -w"
+  },
+  "build": {
+    "appId": "com.solobuilders.aisprintplanner",
+    "productName": "AI Sprint Planner",
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png",
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "YourGitHubUsername",
+      "repo": "YourGitHubRepoName"
+    }
+  },
+  "author": "Mohan",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "electron-log": "^5.4.3"
+  },
+  "devDependencies": {
+    "electron": "^40.6.1",
+    "electron-builder": "^26.8.1",
+    "electron-packager": "^17.1.2",
+    "electron-updater": "^6.8.3"
+  }
+}

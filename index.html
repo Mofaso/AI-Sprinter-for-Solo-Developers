@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Sprint Planner for Solo Builders">
+    <title>AI Sprint Planner</title>
+    <!-- Google Fonts: Inter for a pristine modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for elegant minimalist icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Premium Authentication Overlay -->
+    <div id="authOverlay" class="auth-overlay">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="ph ph-rocket-launch logo-icon"></i>
+                <h2 id="authTitle">Welcome to AI Sprint Planner</h2>
+                <p id="authSubtitle">Sign in to manage your sprints and turbocharge your productivity.</p>
+            </div>
+            <div class="auth-form">
+                <!-- Username -->
+                <div class="input-group">
+                    <input type="text" id="authUsername" placeholder="Username" autocomplete="off">
+                </div>
+                <!-- Password -->
+                <div class="input-group">
+                    <input type="password" id="authPassword" placeholder="Password" autocomplete="off">
+                    <!-- Password Strength Meter (Hidden by Default) -->
+                    <div id="passwordStrengthContainer" class="password-strength-container hidden">
+                        <div class="strength-meter-bar">
+                            <div id="strengthMeterFill" class="strength-meter-fill"></div>
+                        </div>
+                        <div id="strengthMeterText" class="strength-meter-text">Strength: Weak</div>
+                    </div>
+                </div>
+                <div class="input-group hidden" id="authConfirmPasswordGroup">
+                    <input type="password" id="authConfirmPassword" placeholder="Confirm Password" autocomplete="off">
+                </div>
+                <button id="authSubmitBtn" class="primary-btn full-width">
+                    Sign In
+                </button>
+                <div class="auth-footer">
+                    <span id="authToggleText">Don't have an account? </span><a href="#" id="authToggleBtn">Sign Up
+                        instead</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app" class="app-container hidden">
+
+        <!-- Sidebar for Sprint History -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Sprint History</h2>
+                <button id="newSprintBtn" class="icon-btn" title="Start New Sprint">
+                    <i class="ph ph-plus"></i>
+                </button>
+            </div>
+            <div class="sprint-list" id="sprintHistoryList">
+                <!-- History items injected here -->
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-workspace">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="sidebarToggleBtn" class="icon-btn" title="Toggle Sidebar">
+                        <i class="ph ph-list"></i>
+                    </button>
+                    <div class="logo">
+                        <i class="ph ph-rocket-launch"></i>
+                        <h1>AI Sprint Planner</h1>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <!-- Sign Out Button -->
+                    <button id="signOutBtn" class="primary-btn outline-btn" title="Sign Out">
+                        Sign Out
+                    </button>
+                    <!-- Theme Selector Toggle -->
+                    <div class="theme-dropdown">
+                        <button id="themeToggleBtn" class="icon-btn" title="Change Theme">
+                            <i class="ph ph-palette"></i>
+                        </button>
+                        <div id="themeMenu" class="theme-menu hidden">
+                            <button data-theme="nocturne" class="theme-option active">Nocturne</button>
+                            <button data-theme="aurora" class="theme-option">Aurora Glass</button>
+                            <button data-theme="obsidian" class="theme-option">Obsidian Gold</button>
+                            <button data-theme="monochrome" class="theme-option">Hyper Monochrome</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-scrollable">
+                <section class="goal-section" id="goalSection">
+                    <h2 id="goalTitle">What's your sprint goal?</h2>
+                    <div class="input-group">
+                        <input type="text" id="goalInput"
+                            placeholder="e.g. Build a stunning landing page for my SAAS..." autocomplete="off">
+                        <button id="generateBtn" class="primary-btn">
+                            <i class="ph ph-magic-wand"></i> Plan Sprint
+                        </button>
+                    </div>
+                    <div id="loadingIndicator" class="loading hidden">
+                        <i class="ph ph-spinner-gap spin"></i> AI is breaking down your tasks...
+                    </div>
+                </section>
+
+                <section class="kanban-board">
+                    <!-- To Do Column -->
+                    <div class="column" id="col-todo" data-status="todo">
+                        <div class="column-header">
+                            <h3>To Do <span class="task-count">0</span></h3>
+                        </div>
+                        <div class="task-list" id="list-todo">
+                            <!-- Tasks will be dynamically injected here -->
+                        </div>
+                    </div>
+
+                    <!-- In Progress Column -->
+                    <div class="column" id="col-in-progress" data-status="in-progress">
+                        <div class="column-header">
+                            <h3>In Progress <span class="task-count">0</span></h3>
+                        </div>
+                        <div class="task-list" id="list-in-progress"></div>
+                    </div>
+
+                    <!-- Done Column -->
+                    <div class="column" id="col-done" data-status="done">
+                        <div class="column-header">
+                            <h3>Done <span class="task-count">0</span></h3>
+                        </div>
+                        <div class="task-list" id="list-done"></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Inject the config module -->
+    <script src="config.js"></script>
+    <script src="ai.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
